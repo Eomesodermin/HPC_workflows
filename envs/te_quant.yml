@@ -1,0 +1,10 @@
+# Repeat-element (TE) quantification from bulk RNA-seq with TEtranscripts.
+# STATUS (2026-11-11): NOT YET BUILT. Two solver failures when STAR/subread/samtools were co-installed:
+#   (1) pysam pins vs python 3.11 + samtools 1.21; (2) zlib pins of subread/star vs tetranscripts.
+# Resolution to try next: TEtranscripts alone in this env; run STAR from the marvin module
+#   `module load STAR/2.7.11b-GCC-12.3.0 OpenSSL/1.1` (export LD_LIBRARY_PATH for subshells),
+#   with --outFilterMultimapNmax 100 --winAnchorMultimapNmax 100 as TEtranscripts recommends.
+name: te_quant
+channels: [conda-forge, bioconda]
+dependencies:
+  - tetranscripts

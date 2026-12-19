@@ -1,0 +1,18 @@
+# Bulk ATAC-seq processing from FASTQ: trim -> align -> filter -> peaks -> counts/bigwig.
+# Built on marvin as an intelsr_short job (see envs/README.md). conda-forge + bioconda only.
+name: atac_processing
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - fastp=0.23
+  - bowtie2=2.5
+  - samtools=1.21
+  - sambamba=1.0
+  - macs3=3.0
+  - bedtools=2.31
+  - deeptools=3.5
+  - subread=2.0
+  - ucsc-bedgraphtobigwig
+  - pigz
+  - curl
+  - pandas
